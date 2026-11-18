@@ -1,0 +1,35 @@
+# Example GitHub Actions workflow (optional).
+# Copy to `.github/workflows/cost-guard.yml` if you choose to run checks in GitHub Actions.
+# Local pre-commit (`cost-guard --git-diff`) and stdin diff (`git diff | cost-guard --diff`)
+# require zero CI runners or external services.
+
+name: AI PR Cost Guard
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+jobs:
+  verify-and-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run unit tests
+        run: |
+          python3 -m compileall -q .
+          python3 -m unittest discover -s tests -v
+
+      - name: Scan PR diff and publish Markdown summary
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            git diff "origin/${{ github.base_ref }}...HEAD" | python3 cost_guard.py --diff --markdown
+          else
+            python3 cost_guard.py --markdown .
+          fi

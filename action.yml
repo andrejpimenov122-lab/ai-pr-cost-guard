@@ -1,5 +1,5 @@
 name: "AI PR Cost & Secret Guard"
-description: "Detects unbounded LLM loops, missing max_tokens caps, and hardcoded AI API keys in pull requests."
+description: "Diff-aware AST gate for unbounded LLM retry loops, missing output token caps, missing timeouts, and leaked AI API keys."
 branding:
   icon: "shield"
   color: "blue"
@@ -8,9 +8,22 @@ inputs:
     description: "Directory or file to scan"
     required: false
     default: "."
+  markdown:
+    description: "Emit Markdown summary (also writes to $GITHUB_STEP_SUMMARY when set)"
+    required: false
+    default: "true"
+  fail_on:
+    description: "Comma-separated severities that fail the check (e.g. HIGH or HIGH,MEDIUM)"
+    required: false
+    default: "HIGH"
 runs:
   using: "composite"
   steps:
     - name: Run AI PR Cost Guard
       shell: bash
-      run: python3 "${{ github.action_path }}/cost_guard.py" "${{ inputs.path }}"
+      run: |
+        ARGS=("--fail-on" "${{ inputs.fail_on }}")
+        if [ "${{ inputs.markdown }}" = "true" ]; then
+          ARGS+=("--markdown")
+        fi
+        python3 "${{ github.action_path }}/cost_guard.py" "${ARGS[@]}" "${{ inputs.path }}"
