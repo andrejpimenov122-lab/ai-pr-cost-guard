@@ -12,7 +12,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: YOUR_GITHUB_USERNAME/ai-pr-cost-guard@v1
+      - uses: andreyy2200223-debug/ai-pr-cost-guard@v1
 ```
 
 ## What It Catches
