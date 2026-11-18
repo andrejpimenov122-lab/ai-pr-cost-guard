@@ -1,0 +1,16 @@
+name: "AI PR Cost & Secret Guard"
+description: "Detects unbounded LLM loops, missing max_tokens caps, and hardcoded AI API keys in pull requests."
+branding:
+  icon: "shield"
+  color: "blue"
+inputs:
+  path:
+    description: "Directory or file to scan"
+    required: false
+    default: "."
+runs:
+  using: "composite"
+  steps:
+    - name: Run AI PR Cost Guard
+      shell: bash
+      run: python3 "${{ github.action_path }}/cost_guard.py" "${{ inputs.path }}"
