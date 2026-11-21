@@ -1,7 +1,8 @@
 - id: ai-pr-cost-guard
   name: AI PR Cost Guard (staged diff)
-  description: Diff-aware AST check for unbounded LLM loops, missing output token caps, missing timeouts, and leaked AI API keys.
-  entry: python3 cost_guard.py --git-diff --format text
-  language: system
+  description: Diff-aware AST check for unbounded LLM loops, missing output token caps, missing timeouts, and leaked AI API keys in staged Python, TypeScript, and JavaScript files.
+  entry: ai-pr-cost-guard --git-diff --format text
+  language: python
+  files: \.(py|ts|tsx|js|jsx|mjs|cjs)$
   pass_filenames: false
   stages: [pre-commit]

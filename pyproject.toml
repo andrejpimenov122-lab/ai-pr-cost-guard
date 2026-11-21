@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-pr-cost-guard"
-version = "0.2.0"
+version = "0.2.1"
 description = "Diff-aware Python AST and JS/TS static FinOps gate for unbounded LLM retry loops, missing output token caps, missing timeouts, and exposed AI API keys."
 readme = "README.md"
 license = { text = "MIT" }
