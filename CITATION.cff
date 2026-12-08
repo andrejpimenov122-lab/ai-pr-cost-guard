@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use ai-pr-cost-guard in your research or engineering workflows, please cite it as below."
+title: "ai-pr-cost-guard: Diff-Aware Static FinOps Gate, Token Pricing Calculator, SARIF Exporter, and MCP Server"
+version: 0.3.1
+date-released: 2026-11-29
+license: MIT
+repository-code: "https://github.com/andrejpimenov122-lab/ai-pr-cost-guard"
+url: "https://pypi.org/project/ai-pr-cost-guard/"
+abstract: "ai-pr-cost-guard is a zero-install CLI, GitHub Action, and pre-commit hook designed to prevent surprise LLM API bills and leaked keys before merge across Python, TypeScript, and JavaScript repositories. It detects exposed OpenAI, Anthropic, and Google Gemini API keys (including in .env and .ipynb outputs), LLM SDK calls inside unbounded loops or retry decorators, missing or policy-exceeding output token caps, and missing finite timeouts."
+authors:
+  - family-names: "Carl"
+    given-names: "Independent Researcher"
+    email: "andreyy.2200223@gmail.com"
+keywords:
+  - llm
+  - finops
+  - openai
+  - anthropic
+  - gemini
+  - static-analysis
+  - ast
+  - pre-commit
+  - cost-guard

@@ -1,0 +1,15 @@
+# ai-pr-cost-guard FinOps MCP server: 100% Python stdlib, offline, needs no API keys.
+# Exposes tools: estimate_llm_cost, simulate_batch_savings, scan_code_prompt_bloat.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'python',
+      args: ['-m', 'cost_guard_ext.mcp_finops_server'],
+      env: {}
+    })
+  exampleConfig: {}

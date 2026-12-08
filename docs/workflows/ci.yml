@@ -1,0 +1,44 @@
+# GitHub Actions CI workflow template -- copy to `.github/workflows/ci.yml` to enable on GitHub.
+# Maintainer README badge markdown:
+# ![CI](https://github.com/andrejpimenov122-lab/ai-pr-cost-guard/actions/workflows/ci.yml/badge.svg)
+
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Byte-compile Python sources
+        run: python3 -m compileall -q .
+
+      - name: Install test runner and run pytest suite
+        run: |
+          python3 -m pip install --upgrade pip pytest
+          python3 -B -m pytest -q -p no:cacheprovider tests
+
+      - name: Package install and CLI smoke check
+        run: |
+          pip install .
+          python3 -P -c "import cost_guard, cost_guard_ext"
+          python3 cost_guard.py --help

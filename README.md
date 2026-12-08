@@ -1,5 +1,9 @@
 # 💸 AI PR Cost & Secret Guard (GitHub Action + CLI)
 
+> [![PyPI](https://img.shields.io/pypi/v/ai-pr-cost-guard.svg)](https://pypi.org/project/ai-pr-cost-guard/) [![MIT License](https://img.shields.io/badge/License-MIT-green.svg)](https://opensource.org/licenses/MIT)
+>
+> ⭐ **Part of the [MCP Shieldwall Open-Source AI Security & FinOps Suite](https://github.com/andrejpimenov122-lab/mcp-shieldwall)** — if this tool saves you time or API spend, please **[star our main repository on GitHub](https://github.com/andrejpimenov122-lab/mcp-shieldwall)**!
+
 **Prevent surprise $5,000 LLM API bills and leaked keys before merge.**
 
 Try the live interactive demo on Hugging Face Spaces:
@@ -32,7 +36,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: andrejpimenov122-lab444/ai-pr-cost-guard@v1
+      - uses: andrejpimenov122-lab/ai-pr-cost-guard@v1
 ```
 
 ## Pre-commit Hook
@@ -41,7 +45,7 @@ Add to `.pre-commit-config.yaml` to scan staged Python, TypeScript, and JavaScri
 
 ```yaml
 repos:
-  - repo: https://github.com/andrejpimenov122-lab444/ai-pr-cost-guard
+  - repo: https://github.com/andrejpimenov122-lab/ai-pr-cost-guard
     rev: v0.2.1
     hooks:
       - id: ai-pr-cost-guard

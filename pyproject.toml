@@ -4,13 +4,13 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ai-pr-cost-guard"
-version = "0.2.1"
-description = "Diff-aware Python AST and JS/TS static FinOps gate for unbounded LLM retry loops, missing output token caps, missing timeouts, and exposed AI API keys."
+version = "0.3.1"
+description = "Diff-aware Python AST and JS/TS static FinOps gate, 2026 token pricing & caching calculator, SARIF exporter, and FinOps MCP server."
 readme = "README.md"
 license = { text = "MIT" }
 requires-python = ">=3.10"
 authors = [
-  { name = "Carl", email = "andreyy.2200223@gmail.com" },
+  { name = "Andrey Pimenov", email = "carl@mcpshieldwall.dpdns.org" },
 ]
 keywords = [
   "llm",
@@ -37,12 +37,21 @@ classifiers = [
 ]
 dependencies = []
 
+[project.urls]
+Homepage = "https://mcpshieldwall.dpdns.org"
+"GitHub (Star Main Suite)" = "https://github.com/andrejpimenov122-lab/mcp-shieldwall"
+"Live Demo" = "https://huggingface.co/spaces/snsnshnwh/ai-pr-cost-guard"
+
 [project.scripts]
 ai-pr-cost-guard = "cost_guard:main"
 cost-guard = "cost_guard:main"
 
 [tool.setuptools]
 py-modules = ["cost_guard"]
+packages = ["cost_guard_ext"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
 
 [tool.cost-guard]
 max_output_tokens_limit = 16384

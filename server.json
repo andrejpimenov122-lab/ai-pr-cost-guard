@@ -1,0 +1,52 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.andrejpimenov122-lab/ai-pr-cost-guard",
+  "title": "AI PR Cost Guard FinOps",
+  "description": "Stdio MCP server for LLM cost estimation, Batch API savings simulation, and prompt-bloat scanning.",
+  "repository": {
+    "url": "https://github.com/andrejpimenov122-lab/ai-pr-cost-guard",
+    "source": "github"
+  },
+  "version": "0.3.1",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "ai-pr-cost-guard",
+      "version": "0.3.1",
+      "runtimeHint": "uvx",
+      "runtimeArguments": [
+        {
+          "type": "named",
+          "name": "--from",
+          "value": "ai-pr-cost-guard"
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "python"
+        },
+        {
+          "type": "named",
+          "name": "-m",
+          "value": "cost_guard_ext.mcp_finops_server"
+        }
+      ]
+    }
+  ],
+  "_meta": {
+    "io.modelcontextprotocol.registry/publisher-provided": {
+      "mcpName": "io.github.andrejpimenov122-lab/ai-pr-cost-guard",
+      "license": "MIT",
+      "tools": [
+        "estimate_llm_cost",
+        "simulate_batch_savings",
+        "scan_code_prompt_bloat"
+      ]
+    }
+  }
+}
