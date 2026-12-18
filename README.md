@@ -64,3 +64,5 @@ python3 cost_guard.py ./src
 
 ## License
 MIT
+
+<!-- mcp-name: io.github.andrejpimenov122-lab/ai-pr-cost-guard -->
